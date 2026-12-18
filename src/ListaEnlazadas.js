@@ -1,107 +1,107 @@
 const Nodo = require('./Nodo');
 
 class ListaEnlazada {
-    constructor(){
+    constructor() {
         this.cabeza = null;
         this.cola = null;
         this.tamanio = 0;
     }
-    agregarAlFinal(dato){
+    agregarAlFinal(dato) {
         const nuevoNodo = new Nodo(dato);
         if (this.estaVacia()) {
             this.cabeza = nuevoNodo;
-            this.cola = nuevoNodo;            
-        }else{
+            this.cola = nuevoNodo;
+        } else {
             this.cola.siguiente = nuevoNodo;
             this.cola = nuevoNodo;
         }
-        this.tamanio ++;
+        this.tamanio++;
     }
-    agregarAlInicio(dato){
+    agregarAlInicio(dato) {
         const nuevoNodo = new Nodo(dato);
         if (this.estaVacia()) {
             this.cabeza = nuevoNodo;
             this.cola = nuevoNodo;
-        }else{
+        } else {
             nuevoNodo.siguiente = this.cabeza;
             this.cabeza = nuevoNodo;
         }
         this.tamanio++;
     }
 
-    recorrer(callback){
+    recorrer(callback) {
         let actual = this.cabeza;
-        while (actual !==null) {
+        while (actual !== null) {
             callback(actual.dato);
             actual = actual.siguiente;
         }
     }
 
-    aArreglo(){
+    aArreglo() {
         const resultado = [];
         let actual = this.cabeza;
-        while (actual!== null) {
+        while (actual !== null) {
             resultado.push(actual.dato);
             actual = actual.siguiente;
         }
         return resultado;
     }
-    estaVacia(){
+    estaVacia() {
         return this.tamanio === 0;
     }
-    obtenerTamanio(){
+    obtenerTamanio() {
         return this.tamanio;
     }
     buscar(condicion) {
-    let actual = this.cabeza;
-    while (actual !== null) {
-        if (condicion(actual.dato)) {
-            return actual.dato;
+        let actual = this.cabeza;
+        while (actual !== null) {
+            if (condicion(actual.dato)) {
+                return actual.dato;
+            }
+            actual = actual.siguiente;
         }
-        actual = actual.siguiente;
-    }
         return null;
     }
     insertarDespuesDe(condicion, dato) {
-    let actual = this.cabeza;
-    while (actual !== null) {
-        if (condicion(actual.dato)) {
-            const nuevoNodo = new Nodo(dato);
-            nuevoNodo.siguiente = actual.siguiente;
-            actual.siguiente = nuevoNodo;
-            if (actual === this.cola) {
-                this.cola = nuevoNodo;
+        let actual = this.cabeza;
+        while (actual !== null) {
+            if (condicion(actual.dato)) {
+                const nuevoNodo = new Nodo(dato);
+                nuevoNodo.siguiente = actual.siguiente;
+                actual.siguiente = nuevoNodo;
+                if (actual === this.cola) {
+                    this.cola = nuevoNodo;
+                }
+                this.tamanio++;
+                return true;
             }
-            this.tamanio++;
-            return true;
+            actual = actual.siguiente;
         }
-        actual = actual.siguiente;
-    }
         return false;
     }
     eliminar(condicion) {
-    let anterior = null;
-    let actual = this.cabeza;
-    while (actual !== null) {
-        if (condicion(actual.dato)) {
-            if (actual === this.cabeza) {
-                this.cabeza = actual.siguiente;
-            } else {
-                anterior.siguiente = actual.siguiente;
+        let anterior = null;
+        let actual = this.cabeza;
+        while (actual !== null) {
+            if (condicion(actual.dato)) {
+                if (actual === this.cabeza) {
+                    this.cabeza = actual.siguiente;
+                } else {
+                    anterior.siguiente = actual.siguiente;
+                }
+                if (actual === this.cola) {
+                    this.cola = anterior;
+                }
+                this.tamanio--;
+                if (this.tamanio === 0) {
+                    this.cabeza = null;
+                    this.cola = null;
+                }
+                return actual.dato;
             }
-            if (actual === this.cola) {
-                this.cola = anterior;
-            }
-            this.tamanio--;
-            if (this.tamanio === 0) {
-                this.cabeza = null;
-                this.cola = null;
-            }
-            return actual.dato;
+            anterior = actual;
+            actual = actual.siguiente;
         }
-        anterior = actual;
-        actual = actual.siguiente;
-    }
         return null;
     }
 
@@ -158,6 +158,51 @@ class ListaEnlazada {
         this.tamanio++;
         return true;
     }
+    tamanioRecursivo() {
+        function contarNodos(nodo) {
+            if (nodo === null) {
+                return 0;
+            }
+            return 1 + contarNodos(nodo.siguiente);
+        }
+        return contarNodos(this.cabeza);
+    }
+    costoTotalRecursivo() {
+        function sumarCostos(nodo) {
+            if (nodo === null) {
+                return 0;
+            }
+            const costo = nodo.dato.costo ?? nodo.dato.precio ?? 0;
+            return costo + sumarCostos(nodo.siguiente);
+        }
+        return sumarCostos(this.cabeza);
+    }
+
+    buscarRecursivo(condicion) {
+        function buscarNodo(nodo) {
+            if (nodo === null) {
+                return null;
+            }
+            if (condicion(nodo.dato)) {
+                return nodo.dato;
+            }
+            return buscarNodo(nodo.siguiente);
+        }
+        return buscarNodo(this.cabeza);
+    }
+
+    imprimirAlReves() {
+        function imprimir(nodo) {
+            if (nodo === null) {
+                return;
+            }
+            imprimir(nodo.siguiente);
+            console.log(nodo.dato);
+        }
+        imprimir(this.cabeza);
+    }
+
+
 }
 
 module.exports = ListaEnlazada;

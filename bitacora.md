@@ -439,3 +439,11 @@ Esto es incorrecto porque el descuento se está aplicando varias veces.
 Para evitarlo, separamos el proceso en dos funciones: `sumarPrecios()`, que recorre todas las categorías y suma los servicios sin descuentos, y `precioPaquete()`, que recibe el total y aplica el 10 % una sola vez.
 
 De esta manera, el precio correcto del paquete de Cirugías es **$702.000**.
+
+---------------
+
+Operación |	Versión iterativa: tiempo / memoria |	Versión recursiva: tiempo / memoria
+Tamaño|	O(1) / O(1), usando obtenerTamanio() |	O(n) / O(n)
+Costo total |	O(n) / O(1) |	O(n) / O(n)
+Buscar |	O(n) / O(1) |	O(n) / O(n) en el peor caso
+Imprimir al revés	 | O(n) / O(n), usando arreglo o pila auxiliar |	O(n) / O(n), usando la pila de llamadas
