@@ -424,3 +424,18 @@ Función 3: profundidad(categoria)
 - Caso base: si la categoría no tiene subcategorías, su profundidad es 1.
 - Reducción: llamar nuevamente a profundidad() para calcular la profundidad de cada subcategoría.
 - Combinación: encontrar la mayor profundidad entre las subcategorías y sumarle 1 por la categoría actual.
+
+----------------
+### Error común: aplicar el descuento en cada llamada recursiva
+
+Al implementar el cálculo del precio de los paquetes, es importante no aplicar el descuento dentro de la función recursiva auxiliar.
+
+Por ejemplo, en la categoría Cirugías tenemos Esterilización, con servicios por $630.000, y Limpieza dental, con servicios por $150.000.
+
+Si cada subcategoría aplica el 10 % de descuento, sus resultados serían $567.000 y $135.000. Al sumarlos obtenemos $702.000, pero si la categoría Cirugías vuelve a aplicar el descuento, el resultado termina siendo $631.800.
+
+Esto es incorrecto porque el descuento se está aplicando varias veces.
+
+Para evitarlo, separamos el proceso en dos funciones: `sumarPrecios()`, que recorre todas las categorías y suma los servicios sin descuentos, y `precioPaquete()`, que recibe el total y aplica el 10 % una sola vez.
+
+De esta manera, el precio correcto del paquete de Cirugías es **$702.000**.
