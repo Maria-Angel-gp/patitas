@@ -266,3 +266,61 @@ Elemento atendido: Lola
 - Conclusión 
 La cola enlazada permite encolar y desencolar elementos en tiempo constante O(1), porque utiliza referencias al frente y al final para modificar las conexiones entre nodos. En cambio, el arreglo utiliza shift() para retirar el primer elemento, operación que requiere desplazar los elementos restantes y tiene una complejidad O(n). Por esta razón, la cola enlazada resulta más eficiente cuando se realizan muchas operaciones de atención.
 
+Se tomará las 8:00 a.m como el minuto 0. Cada atención dura 20 minutos.
+
+La regla es:
+1. Si el consultorio está ocupado, la mascota espera.
+2. Cuando queda libre, se revisa primero la cola de urgencias.
+3. Si no hay urgencias esperando, se atiende la primera consulta general.
+4. Si ambas colas están vacías, el consultorio espera la siguiente llegada.
+
+- Orden de atención
+
+Orden	Mascota	Tipo	Llegada	Inicio de atención	Espera
+1	Toby	General	8:00	8:00	0 min
+2	Luna	Urgencia	8:10	8:20	10 min
+3	Kira	Urgencia	8:25	8:40	15 min
+4	Rocky	Urgencia	9:00	9:00	0 min
+5	Max	General	8:05	9:20	75 min
+6	Simón	General	8:20	9:40	80 min
+7	Nala	General	8:40	10:00	80 min
+
+- Resultado
+
+- Orden: Toby → Luna → Kira → Rocky → Max → Simón → Nala.
+- Espera promedio de urgencias: 8,33 minutos.
+- Espera promedio de generales: 58,75 minutos.
+- Última atención: Nala, finaliza a las 10:20 a. m.
+
+- Comprobación
+
+Criterio      |	Cálculo manual       |	Programa
+Orden de atención    |Toby, Luna, Kira, Rocky, Max, Simón, Nala |	Coincide
+Promedio urgencias |	8,33 min |	8,33 min |
+Promedio generales |	58,75 min |	58,75 min |
+Ninguna atención antes de la llegada |	Cumple	| Cumple
+Prioridad de urgencias |	Cumple	| Cumple
+Orden FIFO por tipo |	Cumple |	Cumple
+
+No se encontraron diferencias entre el cálculo manual y la simulación 
+
+## Complejidad de la solución
+
+Operación     |	Complejidad
+Registrar una llegada       |	O(1)
+Consultar la siguiente atención|	O(1)
+Encolar una urgencia|	O(1)
+Encolar una consulta general|	O(1)
+Desencolar un turno|	O(1)
+Recorrer todas las llegadas|	O(n)
+
+## Resultado
+
+La simulación permitió comprobar el funcionamiento de dos colas independientes: una para urgencias y otra para consultas generales. Cuando el consultorio queda disponible, el sistema verifica primero si existen urgencias pendientes. Si no hay urgencias, atiende la siguiente consulta general.
+
+El resultado obtenido coincide con el cálculo manual. Se comprobó que las urgencias tienen prioridad sin interrumpir las atenciones que ya comenzaron y que se conserva el orden de llegada dentro de cada categoría.
+
+El tiempo promedio de espera fue de 8.33 minutos para urgencias y 58.75 minutos para consultas generales.
+
+## Conclusión:  
+ La implementación cumple con las reglas de prioridad y permite gestionar las atenciones mediante dos colas FIFO.
