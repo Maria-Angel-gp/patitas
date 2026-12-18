@@ -56,3 +56,35 @@ node src/reporte.js
 - Insertar y eliminar nodos.
 - Generar reportes de atenciones y costos.
 - Consultar vacunaciones registradas.
+
+## Versión v0.2 - Integración del motor Patitas
+
+### Funcionalidades
+
+- Gestión de turnos mediante dos colas: urgencias y consultas generales.
+- Priorización de urgencias respetando el orden de llegada.
+- Simulación de atenciones con duración de 20 minutos.
+- Cálculo de tiempos individuales y promedios de espera.
+- Registro automático de las atenciones en los historiales clínicos.
+- Implementación de un editor con funciones de deshacer y rehacer.
+- Corrección de registros equivocados mediante una pila de acciones.
+- Validación de sala vacía para evitar errores cuando no existen turnos pendientes.
+
+### Ejecución
+
+Desde la raíz del proyecto, ejecutar:
+
+```bash
+node src/simulacion.js
+```
+
+### Estructuras de datos utilizadas
+
+- Colas FIFO: administración de turnos.
+- Pilas LIFO: deshacer y rehacer.
+- Listas enlazadas: almacenamiento de historiales clínicos.
+- Map: asociación de mascotas con sus historiales.
+
+### Resultado
+
+La versión v0.2 integra las estructuras de datos desarrolladas en los MiniRetos anteriores y permite simular una mañana completa de atención veterinaria.

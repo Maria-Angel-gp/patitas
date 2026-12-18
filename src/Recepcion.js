@@ -19,6 +19,8 @@ class Recepcion {
         if (!this.generales.estaVacia()) {
             return this.generales.desencolar();
         }
+        console.log("No hay mascotas esperando");
+        
         return null;
     }
 }

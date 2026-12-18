@@ -374,3 +374,37 @@ eliminar()	O(n)
 deshacer()	Depende de la acción; puede ser O(n)
 rehacer()	Depende de la acción; puede ser O(n)
 
+------
+
+Estructura|	Principio |	Uso en Patitas|	Operaciones principales
+Cola|	FIFO|	Turnos de atención|	Encolar O(1), desencolar O(1)
+Pila|	LIFO|	Deshacer y rehacer|	Apilar O(1) amortizado, desapilar O(1)
+Lista enlazada|	Secuencial|	Historiales clínicos|	Agregar al inicio O(1), al final O(1), buscar O(n)
+Map|	Clave-valor|	Relacionar mascotas con historiales|	Obtener y buscar por clave O(1) promedio
+
+### Integración final del motor Patitas - v0.2
+
+**Objetivo:** Integrar las estructuras de datos desarrolladas en los MiniRetos anteriores para simular el funcionamiento de una recepción veterinaria.
+
+**Desarrollo:**
+
+Se integraron las clases `Cola`, `Pila`, `ListaEnlazada`, `RegistroClinico`, `Recepcion` y `Editor`.
+
+La simulación procesa las llegadas de siete mascotas, aplica la prioridad de urgencias y registra cada atención en el historial clínico correspondiente cuando finaliza.
+
+También se simuló un error de recepción: la atención de Max fue registrada inicialmente en el historial de Toby. Posteriormente, se utilizó el método `deshacer()` del editor para revertir el registro incorrecto y guardar la atención en el historial correcto.
+
+**Resultados:**
+
+- Se procesaron las siete atenciones.
+- Se respetó la prioridad de urgencias y el orden de llegada.
+- El tiempo promedio de espera de urgencias fue de 8.33 minutos.
+- El tiempo promedio de espera de consultas generales fue de 58.75 minutos.
+- Las siete atenciones quedaron registradas en los historiales correctos.
+- La prueba de sala vacía se ejecutó sin producir errores.
+
+**Conclusión:**
+
+La integración permitió comprobar el funcionamiento conjunto de las estructuras de datos. Las colas administran los turnos, las pilas permiten corregir acciones y las listas enlazadas almacenan los historiales clínicos de las mascotas.
+
+La simulación cumplió con los requisitos establecidos para la versión v0.2 del motor Patitas.
