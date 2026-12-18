@@ -63,3 +63,5 @@ while (actual!== null) {
     console.log(actual.dato.motivo);
     actual = actual.siguiente;
 }
+
+//---------

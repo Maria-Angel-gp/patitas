@@ -58,3 +58,147 @@ cabeza
 [Nodo 2] ---> [Nodo 3] ---> null
 
 al eliminar hace que el ciclo acabe en una recorrida ya que el primer nodo no tiene aquien apuntar y su propiedad de siguiente es null y al validar en la segunda vuelta se sale ya que es null.
+-----------------------------
+## Segunda etapa: Lista enlazada
+
+### 2. Referencias de la lista
+
+- cabeza: referencia al primer nodo.
+- cola: referencia al último nodo.
+- tamanio: cantidad de nodos almacenados.
+
+### 3. Diagramas de inserción
+
+#### Agregar al final - Lista vacía
+
+Antes:
+
+cabeza = null
+cola = null
+tamanio = 0
+
+Después:
+
+cabeza
+  |
+  |
+[Nodo 1] -> null
+  |
+  |
+ cola
+
+tamanio = 1
+
+#### Agregar al final - Un nodo
+
+Antes:
+
+cabeza -> [Nodo 1] -> null
+            |
+            |
+           cola
+
+Después:
+
+cabeza -> [Nodo 1] -> [Nodo 2] -> null
+                         |
+                         |
+                        cola
+
+tamanio = 2
+
+#### Agregar al final - Varios nodos
+
+Antes:
+
+cabeza -> [Nodo 1] -> [Nodo 2] -> [Nodo 3] -> null
+                                         |
+                                         |
+                                        cola
+
+Después:
+
+cabeza -> [Nodo 1] -> [Nodo 2] -> [Nodo 3] -> [Nodo 4] -> null
+                                                    |
+                                                    |
+                                                   cola
+
+tamanio = 4
+
+#### Agregar al inicio - Lista vacía
+
+cabeza -> [Nodo 1] -> null
+             |
+             |
+            cola
+
+tamanio = 1
+
+#### Agregar al inicio - Un nodo
+
+Antes:
+
+cabeza -> [Nodo 1] -> null
+             |
+             |
+            cola
+
+Después:
+
+cabeza -> [Nodo nuevo] -> [Nodo 1] -> null
+                                      |
+                                      |
+                                     cola
+
+tamanio = 2
+
+#### Agregar al inicio - Varios nodos
+
+Antes:
+
+cabeza -> [Nodo 1] -> [Nodo 2] -> [Nodo 3] -> null
+                                         |
+                                         |
+                                        cola
+
+Después:
+
+cabeza -> [Nodo nuevo] -> [Nodo 1] -> [Nodo 2] -> [Nodo 3] -> null
+                                                       |
+                                                       |
+                                                      cola
+
+tamanio = 4
+
+### 4. Complejidad de los métodos
+
+| Método | Complejidad |
+|---|---|
+| agregarAlFinal() | O(1) |
+| agregarAlInicio() | O(1) |
+| recorrer() | O(n) |
+| aArreglo() | O(n) |
+| estaVacia() | O(1) |
+| obtenerTamanio() | O(1) |
+
+### 5. Análisis
+
+Las operaciones agregarAlFinal y agregarAlInicio
+tienen complejidad O(1) porque utilizan las referencias
+cabeza y cola para conectar los nodos directamente,
+sin recorrer la lista.
+
+Los métodos recorrer y aArreglo tienen complejidad O(n)
+porque necesitan visitar todos los nodos.
+
+Los métodos estaVacia y obtenerTamanio tienen
+complejidad O(1) porque consultan directamente
+la propiedad tamanio.
+
+### 6. Aprendizajes
+
+- Comprendí la diferencia entre cabeza y cola.
+- Aprendí a insertar nodos al inicio y al final.
+- Comprendí cómo funcionan las referencias entre objetos.
+- Aprendí a utilizar callbacks para recorrer una lista.
+- Identifiqué la complejidad temporal de cada operación.
