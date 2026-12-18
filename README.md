@@ -87,7 +87,7 @@ patitas/
 │
 ├── pruebas/
 │   ├── todo.js
-│   └── recursividad.js
+│   └── recursiva.js
 │
 ├── demo.js
 ├── README.md
