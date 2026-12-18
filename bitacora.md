@@ -324,3 +324,53 @@ El tiempo promedio de espera fue de 8.33 minutos para urgencias y 58.75 minutos 
 
 ## Conclusión:  
  La implementación cumple con las reglas de prioridad y permite gestionar las atenciones mediante dos colas FIFO.
+
+-------
+
+### MiniReto: Sistema de deshacer y rehacer
+
+**Objetivo:** Implementar un mecanismo de deshacer y rehacer acciones sobre los historiales clínicos utilizando dos pilas y el principio LIFO.
+
+**Implementación:**
+
+he desido implementar la pila mediante un arreglo porque JavaScript Proporciona operaciones que permiten agregar y retirar elementos desde el final sin recorrer toda la estructura. Esto facilita implementar el comportamiento LIFO y mantener las operaciones en tiempo constante amortizado.
+
+Se creó la clase `Editor.js`, que utiliza dos pilas:
+
+- **Pila de deshacer:** almacena las acciones realizadas.
+- **Pila de rehacer:** almacena las acciones que fueron deshechas y pueden volver a ejecutarse.
+
+Cada acción guarda información sobre su tipo, la mascota involucrada y la atención correspondiente. Para las eliminaciones también se almacena el índice original, permitiendo recuperar la atención en su posición correcta.
+
+**Resultados de las pruebas:**
+
+Se ejecutaron los ocho pasos solicitados:
+
+1. Agregar A: el historial contiene A.
+2. Agregar B: el historial contiene A y B.
+3. Eliminar A: el historial contiene B.
+4. Deshacer: se recupera A y el historial queda A, B.
+5. Deshacer: se revierte la acción de agregar B y queda A.
+6. Rehacer: se vuelve a agregar B.
+7. Agregar C: el historial queda A, B, C y se vacía la pila de rehacer.
+8. Rehacer: no se realiza ninguna acción porque la pila de rehacer está vacía.
+
+**Conclusión:**
+
+Las pruebas demostraron que el sistema puede revertir y volver a ejecutar acciones correctamente. También se comprobó que una nueva acción elimina la posibilidad de rehacer operaciones anteriores, cumpliendo el comportamiento esperado de un editor.
+
+La implementación reutiliza las estructuras `RegistroClinico` y `ListaEnlazada`, manteniendo separadas las responsabilidades de almacenamiento y control de acciones.
+
+- Complejidad 
+
+Operación	Complejidad
+apilar()	O(1) amortizado
+desapilar()	O(1)
+verTope()	O(1)
+estaVacia()	O(1)
+tamanio()	O(1)
+agregar()	O(1) amortizado, sin contar el almacenamiento del historial
+eliminar()	O(n)
+deshacer()	Depende de la acción; puede ser O(n)
+rehacer()	Depende de la acción; puede ser O(n)
+
