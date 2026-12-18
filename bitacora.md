@@ -211,3 +211,11 @@ eliminar()    | O(n)        | Debe encontrar el nodo y conocer el anterior
 ¿Por qué eliminar la cola requiere recorrer la lista?
 
 Porque cada nodo solamente tiene una referencia al siguiente. No existe una referencia al nodo anterior. Por lo tanto, debemos recorrer desde la cabeza para encontrar el nodo que está antes de la cola y convertirlo en la nueva cola.
+
+- Comparación
+Operación	       Lista enlazada	Arreglo
+Agregar al final            O(1)	       O(1) amortizado
+Agregar al inicio	       O(1)	       O(n)
+Acceder a la atención número k	O(n)	O(1)
+Buscar un dato	       O(n)	       O(n)
+Eliminar el primer elemento	O(1)	       O(n)

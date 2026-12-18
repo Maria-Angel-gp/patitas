@@ -2,42 +2,57 @@
 
 ## Descripción
 
-Proyecto introductorio sobre estructuras de datos,
-específicamente listas enlazadas utilizando JavaScript.
+Patitas Motor es un proyecto académico desarrollado en JavaScript
+con Node.js para gestionar historiales clínicos de mascotas
+utilizando estructuras de datos.
 
-Se representan las atenciones clínicas de Lola mediante
-nodos conectados manualmente.
+El proyecto permite registrar, consultar, insertar y eliminar
+atenciones veterinarias mediante listas enlazadas.
 
-## Tecnologías
+## Estructuras implementadas
 
-- JavaScript
-- Node.js
-- Git
-- GitHub
+- **Nodo:** almacena un dato y la referencia al siguiente nodo.
+- **ListaEnlazada:** administra los nodos mediante cabeza, cola y tamaño.
+- **RegistroClinico:** organiza los historiales de las mascotas
+  utilizando un Map.
+- **Reporte:** recorre los historiales, calcula costos y consulta
+  las vacunaciones registradas.
 
 ## Estructura del proyecto
 
+```text
 patitas-motor/
 ├── src/
-│   └── Nodo.js
+│   ├── Nodo.js
+│   ├── ListaEnlazada.js
+│   ├── RegistroClinico.js
+│   └── reporte.js
 ├── pruebas/
-│   └── nodos.js
 ├── bitacora.md
 └── README.md
+```
 
-## Ejecución
+## Requisitos
 
-Para ejecutar el proyecto utiliza:
+- Node.js instalado.
+- Git (opcional, para control de versiones).
 
-node pruebas/nodos.js
+## Cómo ejecutar
 
-## Resultado esperado
+1. Clonar el repositorio.
+2. Abrir la carpeta del proyecto en VS Code.
+3. Abrir la terminal.
+4. Ejecutar el reporte:
 
-- Tres atenciones médicas en orden cronológico.
-- Costo total del historial: $275.000.
+```bash
+node src/reporte.js
+```
 
-## Objetivo de aprendizaje
+## Funcionalidades
 
-Comprender la estructura de un nodo, las referencias
-entre objetos y el recorrido de una lista enlazada
-mediante un ciclo while.
+- Registrar atenciones veterinarias.
+- Administrar historiales independientes por mascota.
+- Buscar atenciones mediante condiciones.
+- Insertar y eliminar nodos.
+- Generar reportes de atenciones y costos.
+- Consultar vacunaciones registradas.
