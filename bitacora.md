@@ -202,3 +202,12 @@ la propiedad tamanio.
 - Comprendí cómo funcionan las referencias entre objetos.
 - Aprendí a utilizar callbacks para recorrer una lista.
 - Identifiqué la complejidad temporal de cada operación.
+
+Operación        | Complejidad    |Explicación
+buscar()         |   O(n)         |Puede recorrer todos los nodos
+insertarDespues()  | o(n)     |Primero debe encontrar el nodo donde insertar
+eliminar()    | O(n)        | Debe encontrar el nodo y conocer el anterior
+
+¿Por qué eliminar la cola requiere recorrer la lista?
+
+Porque cada nodo solamente tiene una referencia al siguiente. No existe una referencia al nodo anterior. Por lo tanto, debemos recorrer desde la cabeza para encontrar el nodo que está antes de la cola y convertirlo en la nueva cola.
