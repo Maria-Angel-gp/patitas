@@ -219,3 +219,50 @@ Agregar al inicio	       O(1)	       O(n)
 Acceder a la atención número k	O(n)	O(1)
 Buscar un dato	       O(n)	       O(n)
 Eliminar el primer elemento	O(1)	       O(n)
+
+- Tiempos de rendimiento 
+
+========== COMPARACIÓN DE RENDIMIENTO ==========
+Cola enlazada - Encolar: 4.16ms
+Cola enlazada - Desencolar: 1.681ms
+Arreglo - Encolar con push: 5.208ms
+Arreglo - Desencolar con shift: 566.158ms
+
+- Complejidad de las operaciones
+
+Operación	  |     Cola enlazada	|       Arreglo
+Encolar / agregar al final |O(1)	     | O(1) amortizado con push()
+Desencolar / eliminar al inicio |	O(1) |	O(n) con shift()
+Consultar el frente |	O(1)	| O(1) con arreglo[0]
+Comprobar si está vacía |	O(1)	| O(1) con length
+Consultar tamaño	| O(1)  |	O(1) con length
+
+
+MINIRETO: IMPLEMENTACIÓN DE COLA FIFO
+
+1. Encolar tres mascotas:
+
+frente                         final
+  |                              |
+  v                              v
+[Lola] ------> [Toby] ------> [Mía] ------> null
+
+2. Desencolar una vez:
+
+frente             final
+  |                  |
+  v                  v
+[Toby] ----------> [Mía] ------> null
+
+Elemento atendido: Lola
+
+3. Estado de la cola:
+
+- Frente: Toby
+- Final: Mía
+- Tamaño: 2
+- Principio: FIFO
+
+- Conclusión 
+La cola enlazada permite encolar y desencolar elementos en tiempo constante O(1), porque utiliza referencias al frente y al final para modificar las conexiones entre nodos. En cambio, el arreglo utiliza shift() para retirar el primer elemento, operación que requiere desplazar los elementos restantes y tiene una complejidad O(n). Por esta razón, la cola enlazada resulta más eficiente cuando se realizan muchas operaciones de atención.
+
