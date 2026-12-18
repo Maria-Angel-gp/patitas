@@ -66,18 +66,18 @@ for (const mascota of ["Lola", "Toby", "Mía"]) {
 }
 
 
-const ListaEnlazada = require('../src/ListaEnlazadas');
+const ListaEnlazada = require('../src/estructuras/ListaEnlazadas');
 const listaGrande = new ListaEnlazada();
 console.log("\n---- PRUEBA DE 100.000 NODOS ----");
 
 for (let i = 1; i <= 100000; i++) {
-    listaGrande.agregarAlFinal({motivo: `Atención ${i}`,costo: 1000});
+    listaGrande.agregarAlFinal({ motivo: `Atención ${i}`, costo: 1000 });
 }
 
 console.log("Tamaño iterativo:", listaGrande.obtenerTamanio());
 
 try {
-    console.log("Tamaño recursivo:",listaGrande.tamanioRecursivo());
+    console.log("Tamaño recursivo:", listaGrande.tamanioRecursivo());
 } catch (error) {
     if (error instanceof RangeError) {
         console.log("Error detectado:", error.message);
