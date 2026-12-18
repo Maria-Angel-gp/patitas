@@ -408,3 +408,19 @@ También se simuló un error de recepción: la atención de Max fue registrada i
 La integración permitió comprobar el funcionamiento conjunto de las estructuras de datos. Las colas administran los turnos, las pilas permiten corregir acciones y las listas enlazadas almacenan los historiales clínicos de las mascotas.
 
 La simulación cumplió con los requisitos establecidos para la versión v0.2 del motor Patitas.
+-----------
+
+Función 1: contarServicios(categoria)
+- Caso base: si la categoría no tiene subcategorías, no hay más categorías que recorrer. Se devuelve la cantidad de servicios de la categoría actual.
+- Reducción: recorrer cada subcategoría y llamar nuevamente a contarServicios().
+- Combinación: sumar los servicios de la categoría actual con los resultados obtenidos de sus subcategorías.
+
+Función 2: listarCatalogo(categoria, nivel)
+- Caso base: cuando una categoría no tiene subcategorías, termina el recorrido.
+- Reducción: llamar nuevamente a listarCatalogo() por cada subcategoría, aumentando el nivel.
+- Combinación: imprimir la categoría y sus servicios con una sangría que represente su profundidad.
+
+Función 3: profundidad(categoria)
+- Caso base: si la categoría no tiene subcategorías, su profundidad es 1.
+- Reducción: llamar nuevamente a profundidad() para calcular la profundidad de cada subcategoría.
+- Combinación: encontrar la mayor profundidad entre las subcategorías y sumarle 1 por la categoría actual.
